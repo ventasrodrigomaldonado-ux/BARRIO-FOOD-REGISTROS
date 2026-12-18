@@ -114,8 +114,8 @@
     <form class="form-card" id="registro-form">
       <div class="form-grid">
         <div class="field">
-          <label for="propietario">Nombre del propietario *</label>
-          <input id="propietario" name="propietario" autocomplete="name" placeholder="Tu nombre" required>
+          <label for="encargado">Nombre del encargado *</label>
+          <input id="encargado" name="encargado" autocomplete="name" placeholder="Nombre de quien está a cargo" required>
         </div>
         <div class="field">
           <label for="negocio">Nombre del negocio *</label>
@@ -189,7 +189,7 @@
       if (!form.reportValidity()) return;
 
       const fields = [
-        ["Nombre del propietario", "propietario"],
+        ["Nombre del encargado", "encargado"],
         ["Nombre del negocio", "negocio"],
         ["WhatsApp del negocio", "whatsapp"],
         ["Tipo de negocio", "categoria"],
