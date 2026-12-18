@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101810">
+  <meta name="description" content="Registra tu negocio en Barrio Food y forma parte de nuestra comunidad gastronómica.">
+  <title>Registra tu negocio | Barrio Food</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101810;
+      --panel: #192319;
+      --panel-soft: #202d20;
+      --lime: #a5ff38;
+      --lime-dark: #83f000;
+      --text: #f5f8f1;
+      --muted: #aeb9a8;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 18px;
+      background: radial-gradient(ellipse at top, #263a22 0, var(--bg) 52%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .shell { width: min(100%, 760px); margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--lime);
+      color: #14200c;
+      font-size: 19px;
+      font-weight: 950;
+      letter-spacing: -2px;
+    }
+    .brand-name { font-size: 19px; font-weight: 900; letter-spacing: .04em; }
+    .brand-name span { color: var(--lime); }
+    .eyebrow { margin: 0 0 10px; color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 620px; margin: 0; font-size: clamp(32px, 6vw, 52px); line-height: 1.04; letter-spacing: -.045em; }
+    .intro { max-width: 590px; margin: 16px 0 26px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .form-card { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 22px; background: rgba(25,35,25,.94); box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin: 0 0 8px; color: #e9f0e4; font-size: 13px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 11px;
+      outline: none;
+      background: #111a11;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(165,255,56,.12); }
+    input::placeholder, textarea::placeholder { color: #7f8b7a; }
+    .hint { margin: 7px 0 0; color: #899586; font-size: 12px; }
+    .consent { display: flex; align-items: flex-start; gap: 10px; margin: 22px 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .consent input { width: 17px; min-height: 17px; margin: 2px 0 0; accent-color: var(--lime-dark); }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--lime);
+      color: #14200c;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    button:hover { background: #bdff70; transform: translateY(-1px); }
+    button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .form-note { color: #899586; font-size: 12px; line-height: 1.5; }
+    .footer { margin: 24px 0 0; color: #7f8b7a; font-size: 12px; text-align: center; }
+    .footer strong { color: var(--lime); }
+    @media (max-width: 560px) {
+      body { padding: 22px 14px; }
+      .form-grid { grid-template-columns: 1fr; gap: 16px; }
+      .field.full { grid-column: auto; }
+      .form-actions { align-items: stretch; flex-direction: column; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">
+      <div class="brand-mark">BF</div>
+      <div class="brand-name">BARRIO <span>FOOD</span></div>
+    </div>
+
+    <p class="eyebrow">Crezcamos juntos</p>
+    <h1>Tu negocio merece estar en el mapa.</h1>
+    <p class="intro">Déjanos tus datos y cuéntanos de tu negocio. Nuestro equipo recibirá tu registro por WhatsApp para ponerse en contacto contigo y explicarte cómo formar parte de Barrio Food.</p>
+
+    <form class="form-card" id="registro-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="propietario">Nombre del propietario *</label>
+          <input id="propietario" name="propietario" autocomplete="name" placeholder="Tu nombre" required>
+        </div>
+        <div class="field">
+          <label for="negocio">Nombre del negocio *</label>
+          <input id="negocio" name="negocio" placeholder="Nombre comercial" required>
+        </div>
+        <div class="field">
+          <label for="whatsapp">WhatsApp del negocio *</label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="Ej. 322 123 4567" required>
+        </div>
+        <div class="field">
+          <label for="categoria">Tipo de negocio *</label>
+          <select id="categoria" name="categoria" required>
+            <option value="">Selecciona una categoría</option>
+            <option>Antojitos mexicanos</option>
+            <option>Mariscos</option>
+            <option>Taquería</option>
+            <option>Comida rápida</option>
+            <option>Hamburguesas y hot dogs</option>
+            <option>Pizzería</option>
+            <option>Restaurante</option>
+            <option>Postres y repostería</option>
+            <option>Cafetería</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="direccion">Dirección y colonia *</label>
+          <input id="direccion" name="direccion" placeholder="Calle, número y colonia" required>
+        </div>
+        <div class="field">
+          <label for="ciudad">Ciudad *</label>
+          <input id="ciudad" name="ciudad" placeholder="Ej. Puerto Vallarta" required>
+        </div>
+        <div class="field">
+          <label for="sucursales">Número de sucursales</label>
+          <select id="sucursales" name="sucursales">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4 o más</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="redes">Facebook o Instagram (opcional)</label>
+          <input id="redes" name="redes" type="url" placeholder="https://...">
+        </div>
+        <div class="field full">
+          <label for="comentarios">Cuéntanos algo más (opcional)</label>
+          <textarea id="comentarios" name="comentarios" placeholder="Platícanos sobre tu negocio, horarios o servicio a domicilio."></textarea>
+        </div>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consentimiento" required>
+        <span>Autorizo que Barrio Food utilice estos datos para contactarme sobre el registro de mi negocio. *</span>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit">Enviar registro por WhatsApp</button>
+        <span class="form-note">Se abrirá WhatsApp con tus respuestas listas. Solo tendrás que confirmar el envío.</span>
+      </div>
+    </form>
+
+    <p class="footer">Una iniciativa de <strong>Barrio Digital</strong></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("registro-form");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const fields = [
+        ["Nombre del propietario", "propietario"],
+        ["Nombre del negocio", "negocio"],
+        ["WhatsApp del negocio", "whatsapp"],
+        ["Tipo de negocio", "categoria"],
+        ["Dirección y colonia", "direccion"],
+        ["Ciudad", "ciudad"],
+        ["Sucursales", "sucursales"],
+        ["Facebook o Instagram", "redes"],
+        ["Comentarios", "comentarios"]
+      ];
+
+      const lines = ["Hola, Barrio Food. Quiero registrar mi negocio.\n"];
+      for (const [label, id] of fields) {
+        const value = document.getElementById(id).value.trim();
+        if (value) lines.push(label + ": " + value);
+      }
+      lines.push("\nAcepto que me contacten para dar seguimiento a mi registro.");
+      const message = encodeURIComponent(lines.join("\n"));
+      window.open("https://wa.me/523221340289?text=" + message, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
