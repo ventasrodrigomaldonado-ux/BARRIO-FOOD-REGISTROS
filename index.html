@@ -42,6 +42,51 @@
     .eyebrow { margin: 0 0 10px; color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     h1 { max-width: 620px; margin: 0; font-size: clamp(32px, 6vw, 52px); line-height: 1.04; letter-spacing: -.045em; }
     .intro { max-width: 590px; margin: 16px 0 26px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 24px;
+    }
+    .pricing-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(25,35,25,.94);
+    }
+    .pricing-featured {
+      border-color: var(--lime);
+    }
+    .pricing-label {
+      margin: 0 0 12px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .1em;
+    }
+    .pricing-amount {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 900;
+    }
+    .pricing-amount span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pricing-monthly {
+      margin: 8px 0;
+      color: var(--lime);
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .pricing-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
     .form-card { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--line); border-radius: 22px; background: rgba(25,35,25,.94); box-shadow: 0 24px 70px rgba(0,0,0,.28); }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
     .field { min-width: 0; }
@@ -89,6 +134,7 @@
     .footer strong { color: var(--lime); }
     @media (max-width: 560px) {
       body { padding: 22px 14px; }
+      .pricing { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; gap: 16px; }
       .field.full { grid-column: auto; }
       .form-actions { align-items: stretch; flex-direction: column; }
@@ -106,6 +152,21 @@
     <p class="eyebrow">Crezcamos juntos</p>
     <h1>Tu negocio merece estar en el mapa.</h1>
     <p class="intro">Déjanos tus datos y cuéntanos de tu negocio. Nuestro equipo recibirá tu registro por WhatsApp para ponerse en contacto contigo y explicarte cómo formar parte de Barrio Food.</p>
+
+    <section class="pricing" aria-label="Planes y precios de Barrio Food">
+      <article class="pricing-card">
+        <p class="pricing-label">PRESENCIA EN EL DIRECTORIO</p>
+        <p class="pricing-amount">$350 <span>MXN primer pago</span></p>
+        <p class="pricing-monthly">$257 MXN al mes</p>
+        <p class="pricing-description">Registro y presencia de tu negocio en Barrio Food.</p>
+      </article>
+      <article class="pricing-card pricing-featured">
+        <p class="pricing-label">CON MENÚ DIGITAL</p>
+        <p class="pricing-amount">$1,350 <span>MXN primer pago</span></p>
+        <p class="pricing-monthly">$257 MXN al mes</p>
+        <p class="pricing-description">Espacio en Barrio Food, menú digital y administración del negocio.</p>
+      </article>
+    </section>
 
     <form class="form-card" id="registro-form">
       <div class="form-grid">
